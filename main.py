@@ -18,6 +18,8 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     text = ENTRY.strip() + "\n"
     assert 1 <= len(text) <= 600, f"entry.txt must be 1-600 chars, got {len(text)}"
+    for part in ("Call:", "Thesis:", "Invalidation:"):
+        assert part in text, f"entry.txt is missing its {part} section"
     (out_dir / "entry.txt").write_text(text, encoding="utf-8")
     print(f"wrote {out_dir / 'entry.txt'} ({len(text)} chars)")
 
